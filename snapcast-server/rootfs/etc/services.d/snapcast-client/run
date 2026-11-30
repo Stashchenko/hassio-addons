@@ -25,6 +25,8 @@ CLK_TCK="$(getconf CLK_TCK 2>/dev/null || echo 100)"
 LOCAL_PULSE="unix:/run/snapcast-pulse/native.sock"
 HOST_PULSE="unix:/run/audio/pulse.sock"
 
+PRIMARY_SINK="$(bashio::config 'primary_sink' '')"
+
 if grep -q '^ENABLED=1' /data/eq.conf 2>/dev/null; then
     bashio::log.info "Equalizer enabled; waiting for the local equalizer PulseAudio daemon..."
     for _ in $(seq 1 60); do
@@ -36,7 +38,7 @@ if grep -q '^ENABLED=1' /data/eq.conf 2>/dev/null; then
     CLIENT_SERVER="$LOCAL_PULSE"
 else
     bashio::log.info "Equalizer disabled; using the host PulseAudio directly."
-    MAIN_SINK=""
+    MAIN_SINK="$PRIMARY_SINK"
     CLIENT_SERVER="$HOST_PULSE"
 fi
 

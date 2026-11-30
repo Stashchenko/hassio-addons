@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
 name: Snapcast server
-version: "0.0.9"
+version: "0.0.10"
 slug: snapcast-server
 description: Snapcast server
 url: "https://github.com/stashchenko/hassio-addons/tree/main/snapcast-server"
@@ -33,9 +33,9 @@ options:
   buffer: 1500
   codec: pcm
   send_to_muted: false
+  primary_sink: ""
   sampleformat: "48000:16:2"
   log_level: info
-  advertise_interfaces: []
   extra_clients: []
 
 schema:
@@ -45,10 +45,9 @@ schema:
   buffer: int
   codec: list(pcm|flac|vorbis|opus)
   send_to_muted: bool
+  primary_sink: str?
   sampleformat: str
   log_level: list(trace|debug|info|notice|warning|error|fatal)
-  advertise_interfaces:
-    - str
   extra_clients:
     - name: str
       sink: str

@@ -11,6 +11,17 @@ if ! PULSE_SERVER=unix:/run/audio/pulse.sock pactl info >/dev/null 2>&1; then
     bashio::log.warning "Host PulseAudio not reachable after 60s; starting local daemon anyway."
 fi
 
+PRIMARY_SINK="$(bashio::config 'primary_sink' '')"
+
+if [ -n "$PRIMARY_SINK" ]; then
+    bashio::log.info "Pinning EQ tunnel to host sink '${PRIMARY_SINK}'."
+    cat > /etc/pulse/snapcast.pa <<EOF
+load-module module-native-protocol-unix socket=/run/snapcast-pulse/native.sock auth-anonymous=1
+
+load-module module-tunnel-sink sink_name=host_out server=unix:/run/audio/pulse.sock sink=${PRIMARY_SINK}
+EOF
+fi
+
 export LADSPA_PATH=/usr/lib/ladspa
 
 bashio::log.info "Starting local PulseAudio (EQ) on unix:/run/snapcast-pulse/native.sock..."

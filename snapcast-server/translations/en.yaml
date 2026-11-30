@@ -9,6 +9,11 @@ configuration:
     description: Codec to use for streaming to snapcast clients.
   send_to_muted:
     name: Send to muted clients
+  primary_sink:
+    name: Primary sink
+    description: >-
+      The PulseAudio sink to use for the snapcast server. If not set, the default sink will be used. 
+      If set, the snapcast server will only use this sink and will not switch to other sinks when the default sink changes.
   sampleformat:
     name: Sample format
   log_level:

@@ -99,7 +99,7 @@ def load_state():
 def save_state(enabled, bands, gain):
     if isinstance(bands, (list, tuple)):
         bands = ",".join(str(b) for b in bands)
-        os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
     with open(STATE, "w") as handle:
         handle.write(f"ENABLED={'1' if enabled else '0'}\n")
         handle.write(f"BANDS={bands}\n")
@@ -118,8 +118,7 @@ def state_for_web():
 
 def apply(enabled, bands, gain):
     band_vals, gain_val = _validate(bands, gain)
-    control = ",".join(str(b) for b in bands) if isinstance(bands, (list, tuple)) \
-        else ",".join(b.strip() for b in bands.split(","))
+    control = ",".join(str(b) for b in band_vals)
 
     save_state(enabled, control, gain)
 

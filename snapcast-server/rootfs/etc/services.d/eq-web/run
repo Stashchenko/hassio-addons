@@ -1,6 +1,7 @@
 #!/command/with-contenv bashio
 
-export EQ_WEB_PORT=1706
+export PORT=1706
+export PYTHONPATH=/usr/web
 
-bashio::log.info "Starting equalizer web tuner on port ${EQ_WEB_PORT}..."
-exec /usr/web/run.sh
+bashio::log.info "Starting equalizer web tuner on port ${PORT}..."
+exec waitress-serve --host=0.0.0.0 --port="${PORT}" app:app

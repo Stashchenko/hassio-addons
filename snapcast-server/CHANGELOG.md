@@ -1,3 +1,9 @@
+## 0.0.10
+
+- Added primary_sink option to pin the main audio path to a specific PulseAudio sink. When set, the EQ tunnel and
+  the non-EQ main snapcast client both route to that sink explicitly, so a Bluetooth device becoming the HA default
+  sink cannot hijack the main output. Leave empty to keep the previous behaviour (use the host default sink).
+
 ## 0.0.9
 
 - Pinned explicitly installed Alpine package versions in the Dockerfile to avoid unexpected dependency upgrades during

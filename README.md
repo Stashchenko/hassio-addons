@@ -83,3 +83,13 @@ This repository is licensed under the Apache License 2.0.
 
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-brightgreen.svg?style=flat-square
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-brightgreen.svg?style=flat-square
+
+pactl list short sinks          
+0       alsa_output.usb-CSCTEK_USB_Audio_and_HID_A34004801402-00.analog-stereo  module-alsa-card.c      s16le 2ch 48000Hz       RUNNING
+2       bluez_sink.D8_37_3B_5A_C6_41.a2dp_sink  module-bluez5-device.c  s16le 2ch 44100Hz       RUNNING
+➜  ~
+
+~ pactl info | grep "Default Sink"
+Default Sink: alsa_output.usb-CSCTEK_USB_Audio_and_HID_A34004801402-00.analog-stereo
+
+pactl set-default-sink alsa_output.usb-CSCTEK_USB_Audio_and_HID_A34004801402-00.analog-stereo
